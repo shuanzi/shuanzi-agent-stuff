@@ -49,7 +49,7 @@ cp codex_pets/claude-code-3d-pet-run/final/spritesheet-extended.webp "$PET_DIR/s
 
 本仓库的 `skills/` 目录是以下技能的唯一维护源。其中 `codex-thread-orchestration`、`industry-report`、`steelman-dialogue`、`translate-article-to-everything-agent`、`web-dual-advisor` 和 `wechat-article-workflow-co-gemini` 六套共享技能在 `agent-home-repo` 中通过 `python3 scripts/home_paths.py link --home` 建立本机软链接引用；`travel-reimbursement` 与 `import-pay-check-to-lark-base` 保持仅在本仓库维护。
 
-安装器会复制完整技能目录，覆盖前检查源目标关系，已指向同一来源的入口会保留。
+若本机工作区是从旧版反向链接版本原地更新，根目录遗留的 `.home-repo` 软链接已不再需要，可直接运行 `rm .home-repo` 退役（`.gitignore` 仍保留 `/.home-repo` 忽略规则，防止遗留的本机绝对路径被误提交）。安装器会复制完整技能目录，覆盖前检查源目标关系，已指向同一来源的入口会保留。
 
 ### [travel-reimbursement](skills/travel-reimbursement/)
 
