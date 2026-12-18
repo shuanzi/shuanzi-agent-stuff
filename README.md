@@ -47,9 +47,9 @@ cp codex_pets/claude-code-3d-pet-run/final/spritesheet-extended.webp "$PET_DIR/s
 
 ## Skills
 
-以下六个技能统一在 [Home Repo](.home-repo/.agents/skills/) 维护，包括 `codex-thread-orchestration`、`gpt-pro-dual-agent`、`industry-report`、`steelman-dialogue`、`translate-article-to-everything-agent` 和 `wechat-article-workflow-co-gemini`。本仓库的 `skills/<名称>` 通过工作区根目录的 `.home-repo` 访问共享源，修改时编辑 Home 中的实际文件。
+本仓库的 `skills/` 目录是以下技能的唯一维护源。其中 `codex-thread-orchestration`、`industry-report`、`steelman-dialogue`、`translate-article-to-everything-agent`、`web-dual-advisor` 和 `wechat-article-workflow-co-gemini` 六套共享技能在 `agent-home-repo` 中通过 `python3 scripts/home_paths.py link --home` 建立本机软链接引用；`travel-reimbursement` 与 `import-pay-check-to-lark-base` 保持仅在本仓库维护。
 
-克隆并配置本机 Home Repo 后，从 Home 根目录运行 `python3 scripts/home_paths.py link --repo shuanzi-agent-stuff --checkout <当前工作区路径>`。每个新 worktree 都需要初始化这个入口。上述 Home 链接依赖本机入口，在 GitHub 网页中不可用。安装器会解析技能链接并复制完整目录，覆盖前检查源目标关系，已指向同一来源的入口会保留。
+若本机工作区是从旧版反向链接版本原地更新，根目录遗留的 `.home-repo` 软链接已不再需要，可直接运行 `rm .home-repo` 退役（`.gitignore` 仍保留 `/.home-repo` 忽略规则，防止遗留的本机绝对路径被误提交）。安装器会复制完整技能目录，覆盖前检查源目标关系，已指向同一来源的入口会保留。
 
 ### [travel-reimbursement](skills/travel-reimbursement/)
 
@@ -77,9 +77,9 @@ cp codex_pets/claude-code-3d-pet-run/final/spritesheet-extended.webp "$PET_DIR/s
 
 在用户明确要求时创建、管理或协调独立 Codex 聊天：可只查已有聊天进度，也可隔离并行写入、跟进依赖并按授权集成结果。
 
-### [gpt-pro-dual-agent](skills/gpt-pro-dual-agent/)
+### [web-dual-advisor](skills/web-dual-advisor/)
 
-组织高可信的双代理协作：Codex 担任总负责人，将已登录的 ChatGPT Pro 对话作为外部高级研究/设计/实现代理。涵盖协作契约、GitHub connector 或脱敏源码包提供上下文、长任务监控与会话恢复、外部补丁的本地独立审查与验收。
+在用户明确要求使用网页端 Advisor 时，驱动浏览器 Tab 调用 ChatGPT Pro 或 Gemini Carbon High 的网页端临时会话提供只读方案设计与高维顾问咨询，支持双端并行；不包含代码交付，由本地主控独立核验后落实。
 
 ### [translate-article-to-everything-agent](skills/translate-article-to-everything-agent/)
 

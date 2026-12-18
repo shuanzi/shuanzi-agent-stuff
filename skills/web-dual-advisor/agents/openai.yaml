@@ -1,0 +1,4 @@
+interface:
+  display_name: "网页双端顾问协作"
+  short_description: "仅在明确要求网页端 Advisor 时，通过 ChatGPT Pro 或 Gemini Carbon High 咨询"
+  default_prompt: "使用 $web-dual-advisor，先确认要启用的网页端（ChatGPT Pro / Gemini Carbon High），在浏览器临时会话中就当前问题开展方案设计或顾问咨询，独立核实并收敛结论后交付。"
