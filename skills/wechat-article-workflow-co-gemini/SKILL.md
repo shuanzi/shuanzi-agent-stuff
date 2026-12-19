@@ -1,9 +1,17 @@
 ---
 name: wechat-article-workflow-co-gemini
-description: 完成微信公众号文章的构思、素材搜集、Gemini 主笔、Codex 事实核验、修订与 HTML 排版交付。适合从选题、素材或已有稿件推进到可复制正文的成稿。仅润色、仅核验或仅排版时按本次要求处理。
+description: "[已退场归档] 仅供 media-playground 之外的独立场景手工查阅，不再作为 media-playground 默认入口或全局自动加载技能。"
 ---
 
 # 微信公众号文章协作
+
+> **已退场归档 · 请使用现行写作流程**
+>
+> 自媒体写作已归入 `media-playground` 和 Orca Bot「自媒体写手」。本技能不再纳入全局自动加载清单。
+>
+> 进入 `media-playground` 的公众号、小红书和 X 写作任务一律按仓内 `.agents/skills/content-team-workflow/SKILL.md` 执行，写作规范见 `content-team/00-profile/`。**严禁将本技能用作自动备用代写路径。**
+>
+> 以下旧流程及 `references/` 仅供脱离 `media-playground` 的独立场景手工查阅。
 
 Codex 和用户讨论文章方向，负责搜集素材、独立核验事实并检查交付物。Antigravity CLI 使用 `gemini-4-argon-high`、`--effort high` 完成主笔、修订和 HTML 排版。
 

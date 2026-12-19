@@ -47,7 +47,7 @@ cp codex_pets/claude-code-3d-pet-run/final/spritesheet-extended.webp "$PET_DIR/s
 
 ## Skills
 
-本仓库的 `skills/` 目录是以下技能的唯一维护源。其中 `codex-thread-orchestration`、`industry-report`、`steelman-dialogue`、`translate-article-to-everything-agent`、`web-dual-advisor` 和 `wechat-article-workflow-co-gemini` 六套共享技能在 `agent-home-repo` 中通过 `python3 scripts/home_paths.py link --home` 建立本机软链接引用；`travel-reimbursement` 与 `import-pay-check-to-lark-base` 保持仅在本仓库维护。
+本仓库的 `skills/` 目录是以下技能的唯一维护源。其中 `codex-thread-orchestration`、`industry-report`、`steelman-dialogue`、`translate-article-to-everything-agent` 和 `web-dual-advisor` 五套共享技能在 `agent-home-repo` 中通过 `python3 scripts/home_paths.py link --home` 建立本机软链接引用。`travel-reimbursement` 与 `import-pay-check-to-lark-base` 保持仅在本仓库维护。
 
 若本机工作区是从旧版反向链接版本原地更新，根目录遗留的 `.home-repo` 软链接已不再需要，可直接运行 `rm .home-repo` 退役（`.gitignore` 仍保留 `/.home-repo` 忽略规则，防止遗留的本机绝对路径被误提交）。安装器会复制完整技能目录，覆盖前检查源目标关系，已指向同一来源的入口会保留。
 
@@ -65,13 +65,11 @@ cp codex_pets/claude-code-3d-pet-run/final/spritesheet-extended.webp "$PET_DIR/s
 
 调用：`$industry-report`。可通过下方交互式安装器安装，或单独复制技能目录到客户端的 skills 加载路径。
 
-### [wechat-article-workflow-co-gemini](skills/wechat-article-workflow-co-gemini/)
+### [wechat-article-workflow-co-gemini](skills/wechat-article-workflow-co-gemini/SKILL.md)（已退场归档）
 
-与 Codex 逐篇讨论公众号文章方向，搜集素材后交由 Antigravity CLI 的 `gemini-4-argon-high`（`--effort high`）主笔，再由 Codex 独立核验、用户审阅，交回 Gemini 修订并制作 HTML。保留版本、来源、核验意见和可恢复的 CLI 会话记录；交付 Markdown、可复制正文的 HTML 及按需配图，图片由用户在公众号后台上传。
+公众号、小红书和 X 写作可交给 Orca Bot「自媒体写手」，在 `media-playground` 中统一按 `.agents/skills/content-team-workflow/SKILL.md` 和 `content-team/00-profile/` 执行。旧流程仅供该项目之外的独立场景手工参考，不再由 Home 链接或作为自动备用代写路径。
 
-调用：`$wechat-article-workflow-co-gemini 帮我写一篇公众号文章，先讨论思路`。需要已安装、登录且可调用指定模型的 `agy`；调用脚本仅依赖 Python 3 标准库。可通过下方安装器安装，不包含草稿箱接入或发布。
-
-聚焦测试：`python3 -m unittest discover -s skills/wechat-article-workflow-co-gemini/scripts -p 'test_*.py' -v`。运行完成不等于文章验收；本地预览、公众号粘贴和图片上传分别核对。
+归档脚本测试：`python3 -m unittest discover -s skills/wechat-article-workflow-co-gemini/scripts -p 'test_*.py' -v`。
 
 ### [codex-thread-orchestration](skills/codex-thread-orchestration/)
 
@@ -102,6 +100,8 @@ cp codex_pets/claude-code-3d-pet-run/final/spritesheet-extended.webp "$PET_DIR/s
 ```
 
 安装器会自动识别当前环境已安装的 Agent（Claude Code、Codex），也支持安装到通用 Agent 目录（`~/.agents/`）；可逐项勾选要安装的 hooks 和 skills。重复执行时同名内容会被覆盖，以最后一次安装为准。
+
+**请逐项勾选在用技能，跳过已归档的 `wechat-article-workflow-co-gemini`。** 安装器按目录枚举技能，选择 `all` 仍会包含归档目录。
 
 也可以用环境变量覆盖目标目录：`CLAUDE_HOME`、`CODEX_HOME`、`AGENTS_HOME`。
 
