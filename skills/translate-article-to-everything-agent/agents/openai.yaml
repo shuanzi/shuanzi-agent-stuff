@@ -1,4 +1,0 @@
-interface:
-  display_name: "翻译文章到 Everything Agent"
-  short_description: "抓取网页文章、完整翻译为中文并归档到 Everything Agent"
-  default_prompt: "使用 $translate-article-to-everything-agent 把链接中的文章全文译成简体中文，归档到飞书 Everything Agent，并给我核验后的文档链接。"

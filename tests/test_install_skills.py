@@ -69,6 +69,14 @@ class InstallSkillsTest(unittest.TestCase):
         self.assertFalse((old / "obsolete.md").exists())
         self.assertTrue((source / ".DS_Store").is_file())
 
+    def test_all_skips_archived_packages(self):
+        self.make_skill(self.repo / "archive/skills/industry-report")
+        self.make_skill(self.skills / "ordinary")
+        result = self.run_installer()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("industry-report", result.stdout)
+        self.assertEqual([p.name for p in self.target.iterdir()], ["ordinary"])
+
     def test_reports_empty_menu_with_only_broken_link(self):
         (self.skills / "broken").symlink_to(self.root / "missing")
         result = self.run_installer(answers="3\n2\n")

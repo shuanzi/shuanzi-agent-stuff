@@ -7,6 +7,7 @@
 ```text
 ├── codex_pets/ # Codex 自定义 Pet 包与可追溯生成记录
 ├── hooks/     # Codex 等客户端的 Hook 工具包
+├── archive/   # 仅存档，安装器不读取
 └── skills/    # 可复用的 Agent Skill（含 SKILL.md 定义）
 ```
 
@@ -47,9 +48,7 @@ cp codex_pets/claude-code-3d-pet-run/final/spritesheet-extended.webp "$PET_DIR/s
 
 ## Skills
 
-本仓库的 `skills/` 目录是以下技能的唯一维护源。其中 `codex-thread-orchestration`、`industry-report`、`steelman-dialogue`、`translate-article-to-everything-agent` 和 `web-dual-advisor` 五套共享技能在 `agent-home-repo` 中通过 `python3 scripts/home_paths.py link --home` 建立本机软链接引用。`travel-reimbursement` 与 `import-pay-check-to-lark-base` 保持仅在本仓库维护。
-
-若本机工作区是从旧版反向链接版本原地更新，根目录遗留的 `.home-repo` 软链接已不再需要，可直接运行 `rm .home-repo` 退役（`.gitignore` 仍保留 `/.home-repo` 忽略规则，防止遗留的本机绝对路径被误提交）。安装器会复制完整技能目录，覆盖前检查源目标关系，已指向同一来源的入口会保留。
+安装器只枚举 `skills/` 下的技能。通用技能由 agent-home-repo 在自己的 `.agents/skills/` 中维护。行业报告技能已停用，原包仅在 [archive/skills/industry-report](archive/skills/industry-report/) 存档，安装时即使选全部也不会包含它。
 
 ### [travel-reimbursement](skills/travel-reimbursement/)
 
@@ -59,37 +58,15 @@ cp codex_pets/claude-code-3d-pet-run/final/spritesheet-extended.webp "$PET_DIR/s
 
 聚焦测试：`python3 -m unittest discover -s skills/travel-reimbursement/scripts -p 'test_*.py' -v`。
 
-### [industry-report](skills/industry-report/)
-
-编写、审阅或修改产业与政策专题研究报告：从共性问题组织证据、章节论证和案例分析，分别判断外审问题与建议改法，并按当前授权保护修改范围。包含研究、审阅、真实改写示例和按需使用的交付配套方法。
-
-调用：`$industry-report`。可通过下方交互式安装器安装，或单独复制技能目录到客户端的 skills 加载路径。
-
 ### [wechat-article-workflow-co-gemini](skills/wechat-article-workflow-co-gemini/SKILL.md)（已退场归档）
 
 公众号、小红书和 X 写作可交给 Orca Bot「自媒体写手」，在 `media-playground` 中统一按 `.agents/skills/content-team-workflow/SKILL.md` 和 `content-team/00-profile/` 执行。旧流程仅供该项目之外的独立场景手工参考，不再由 Home 链接或作为自动备用代写路径。
 
 归档脚本测试：`python3 -m unittest discover -s skills/wechat-article-workflow-co-gemini/scripts -p 'test_*.py' -v`。
 
-### [codex-thread-orchestration](skills/codex-thread-orchestration/)
-
-在用户明确要求时创建、管理或协调独立 Codex 聊天：可只查已有聊天进度，也可隔离并行写入、跟进依赖并按授权集成结果。
-
-### [web-dual-advisor](skills/web-dual-advisor/)
-
-在用户明确要求使用网页端 Advisor 时，驱动浏览器 Tab 调用 ChatGPT Pro 或 Gemini Carbon High 的网页端临时会话提供只读方案设计与高维顾问咨询，支持双端并行；不包含代码交付，由本地主控独立核验后落实。
-
-### [translate-article-to-everything-agent](skills/translate-article-to-everything-agent/)
-
-抓取可访问的网页文章，完整翻译为简体中文，并归档到飞书知识库固定的 Everything Agent 节点。遇到登录墙/付费墙/反爬时 fail closed，不创建不完整文档。
-
 ### [import-pay-check-to-lark-base](skills/import-pay-check-to-lark-base/)
 
 将支付账单导入飞书多维表格（Base）个人账本：自动识别账单、净额去重、脱敏预览确认后写入。v1 仅支持微信支付 XLSX 格式，保留 adapter 扩展接口。
-
-### [steelman-dialogue](skills/steelman-dialogue/)
-
-对问题或方案做双向钢人论证。默认先呈现正反两方最强理由并问一个关键问题，再基于回答给出判断和建议；用户要求一次完成时，按现有条件直接判断。
 
 ## 使用方式
 
